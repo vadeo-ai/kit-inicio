@@ -32,6 +32,16 @@ Si la app necesita buscar por significado en documentos, el camino previsto sin 
 ## Qué pone Vadeo después
 Login real, permisos, infraestructura, seguridad, pruebas de carga y el paso a producción. Vos te concentrás en la lógica de negocio; las reglas para Claude están en `CLAUDE.md`.
 
+## Guía de stack para prototipar
+Lee `docs/guia-stack-prototipar.md`: qué pedirle a la herramienta, qué evitar, cómo dejar los datos y qué hacer si vienes de Lovable, v0, Bolt o Supabase (punto 7). El skill la aplica al iniciar.
+
+## Roles
+El skill completa esta tabla al iniciar (por rol, sin nombres).
+
+| Rol | Qué ve | Qué puede cambiar |
+|---|---|---|
+| demo | Sus tareas | Crear, cambiar estado y borrar sus tareas |
+
 ## Skill de Claude Code
 `skill/vadeo-nueva-app/SKILL.md` arranca un proyecto nuevo desde esta plantilla. Instalarla:
 `mkdir -p ~/.claude/skills && cp -r skill/vadeo-nueva-app ~/.claude/skills/` y en Claude Code decir "quiero crear una app nueva con la plantilla de Vadeo".

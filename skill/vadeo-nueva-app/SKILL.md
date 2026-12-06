@@ -27,8 +27,16 @@ cd <nombre> && git init -b main
 ```
 Luego: `npm install` y cambiá `"name"` en `package.json` por `<nombre>`.
 
-## 3. Primera entrada de la bitácora
-Agregá al final de `docs/decisiones.md` la entrada `#002 · negocio · N0` con el objetivo medible de la pregunta 2 (por rol, sin nombres). Hacé el primer commit.
+## 3. Aplicar la guía de stack (obligatorio, D-384)
+La guía está en `docs/guia-stack-prototipar.md` y queda en el repo del prototipo. Al iniciar:
+1. **Instrucción base:** la regla de la guía (punto 2) ya manda en este proyecto: React + TS estricto + Tailwind + shadcn, Zod, lógica en una función por acción del negocio (nunca en componentes), Postgres con llaves foráneas en migraciones SQL, sin claves en el código.
+2. **Qué evitar:** lógica solo en el navegador, server actions/SSR, claves pegadas en código o chat, Python para la app principal.
+3. **README de roles:** agregá al `README.md` la sección `## Roles` con una tabla `rol · qué ve · qué puede cambiar` (preguntá los roles si no salieron en el paso 1; por rol, sin nombres).
+4. **Migraciones:** toda tabla nueva va en `db/migraciones/NNNN_<nombre>.sql`, nunca creada a mano.
+5. **Datos de muestra con salida esperada:** por cada acción del negocio, al menos un caso en `pruebas/oro/<entidad>.json` con entrada y resultado esperado. Sin esto no arranca el alistamiento (D-128).
+6. **Bitácora:** agregá al final de `docs/decisiones.md` la entrada `#002 · negocio · N0` con el objetivo medible de la pregunta 2 (por rol, sin nombres). Hacé el primer commit.
+
+Si la persona ya trae un prototipo de Lovable, v0, Bolt o Supabase, seguí el punto 7 de la guía (y la tabla del punto 6) en vez de empezar de cero.
 
 ## 4. Explicar cómo arrancar (decíselo así)
 - "Escribí `npm run dev` y abrí http://localhost:5173. Ya hay un ejemplo de **tareas** que funciona: crear, cambiar estado y borrar."
@@ -41,4 +49,4 @@ Agregá al final de `docs/decisiones.md` la entrada `#002 · negocio · N0` con 
 - **c) asistente/IA:** dejá el ejemplo y anotá en `NOTAS-VADEO.md` "variante agente". La función agente todavía no está en la plantilla: hacela con el SDK de Anthropic detrás de `secreto("ANTHROPIC_API_KEY")`, prompts en archivos `.md`. Si hace falta buscar en documentos, no uses servicios de embeddings en la nube: seguí "Búsqueda en documentos" del README (modelo local pequeño) y anotalo en `NOTAS-VADEO.md`.
 - **d) otra:** seguí la regla 10 de `CLAUDE.md`.
 
-Desde aquí manda `CLAUDE.md` del proyecto. Antes de cada entrega: `npm run verificar`.
+Desde aquí manda `CLAUDE.md` del proyecto, con la guía de stack como referencia. Antes de cada entrega: `npm run verificar` y revisar que README de roles, migraciones, casos de oro y bitácora estén al día (guía, punto 4).
