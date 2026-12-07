@@ -36,7 +36,7 @@ La guía está en `docs/guia-stack-prototipar.md` y queda en el repo del prototi
 5. **Datos de muestra con salida esperada:** por cada acción del negocio, al menos un caso en `pruebas/oro/<entidad>.json` con entrada y resultado esperado. Sin esto no arranca el alistamiento (D-128).
 6. **Bitácora:** agregá al final de `docs/decisiones.md` la entrada `#002 · negocio · N0` con el objetivo medible de la pregunta 2 (por rol, sin nombres). Hacé el primer commit.
 
-Si la persona ya trae un prototipo de Lovable, v0, Bolt o Supabase, seguí el punto 7 de la guía (y la tabla del punto 6) en vez de empezar de cero.
+Si la persona ya trae un prototipo de Lovable, v0, Bolt o Supabase, seguí los puntos 6, 7 y 8 de la guía en vez de empezar de cero. Si el prototipo usa RLS, la receta RLS → código del punto 8 es obligatoria (prueba por política + barrido de rutas).
 
 ## 4. Explicar cómo arrancar (decíselo así)
 - "Escribí `npm run dev` y abrí http://localhost:5173. Ya hay un ejemplo de **tareas** que funciona: crear, cambiar estado y borrar."
