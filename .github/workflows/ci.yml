@@ -1,9 +1,23 @@
+# CI único del repo (ahorro de minutos, OK Julián 2026-12-07 16:48): une el viejo ci.yml (verificar) con seguridad.yml
+# (estándar Vadeo D-108 P6). Los nombres de job no cambian: semgrep y gitleaks siguen siendo checks obligatorios.
+# Antes ci.yml corría en [push, pull_request] → cada push a una rama con PR corría verificar dos veces.
 name: ci
-on: [push, pull_request]
-permissions: { contents: read }
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+  schedule:
+    - cron: "0 11 * * 1"   # lunes 6:00 Bogotá
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   verificar:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,3 +32,21 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+  semgrep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container: semgrep/semgrep:latest   # CLI open source; sin cuenta ni token
+    steps:
+      - uses: actions/checkout@v4
+      - name: Semgrep (bloquea con hallazgos ERROR)
+        run: semgrep scan --config p/typescript --config p/javascript --config p/secrets --severity ERROR --error --metrics=off
+  gitleaks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: gitleaks (bloquea si encuentra cualquier secreto)
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar xz gitleaks
+          ./gitleaks git --redact --exit-code 1 .
