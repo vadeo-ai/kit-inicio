@@ -43,7 +43,7 @@ Replit también se acepta, pero a veces genera backend en Python: pídele Node/T
 
 Pega esto como primera instrucción (o en las "instrucciones del proyecto"):
 
-> Usa React con TypeScript estricto, Tailwind y componentes shadcn/ui. Valida formularios y datos con Zod. Nada de lógica de negocio dentro de los componentes: ponla en funciones separadas, una por acción del negocio (por ejemplo "crearSolicitud", "aprobarPresupuesto"). Usa Postgres con tablas y llaves foráneas explícitas, en migraciones SQL. No guardes claves ni contraseñas en el código. Escribe en un archivo README qué hace la app, qué roles de usuario tiene y qué puede hacer cada rol.
+> Usa React con TypeScript estricto, Tailwind y componentes shadcn/ui. Valida formularios y datos con Zod. Nada de lógica de negocio dentro de los componentes: ponla en funciones separadas, una por acción del negocio (por ejemplo "crearSolicitud", "aprobarPresupuesto"). Usa Postgres con tablas en migraciones SQL y deja escrito qué tabla apunta a cuál (por ejemplo "cada intento pertenece a una sesión"). No guardes claves ni contraseñas en el código. Escribe en un archivo README qué hace la app, qué roles de usuario tiene y qué puede hacer cada rol.
 
 #### Evita
 - Lógica importante solo en el navegador o dentro de componentes de pantalla.
@@ -75,9 +75,9 @@ Cuadro: Equivalencias de Supabase en la plataforma Vadeo
 
 | En Supabase | En Vadeo | Qué ayuda que dejes listo |
 |---|---|---|
-| Tablas Postgres | Drizzle sobre Aurora DSQL (con llaves foráneas) | Migraciones SQL en el repo |
+| Tablas Postgres | Drizzle sobre Aurora DSQL; las relaciones entre tablas se validan en el código (`RELACIONES.md`), sin FOREIGN KEY | Migraciones SQL en el repo |
 | Auth de Supabase | Login de la plantilla Vadeo (Cognito / SSO del cliente) | Lista de roles y qué hace cada uno |
-| Políticas RLS | Autorización dentro de cada función, con prueba automática | Explicar en palabras cada política |
+| Políticas RLS | Autorización dentro de cada función, con prueba automática por política (ver punto 8) | Explicar en palabras cada política |
 | Edge Functions (Deno) | Hono por función en Lambda | Una función por acción del negocio |
 | Storage | S3 | Qué archivos se suben y quién los ve |
 | Claves y variables | Secretos gestionados por la tubería | No pegarlas nunca en el código |
@@ -91,7 +91,35 @@ Las políticas RLS son seguridad: si tu app depende de ellas, descríbelas en pa
 
 - **Lovable / Bolt:** conecta el proyecto a GitHub y exporta. Pantallas (`src/components`, shadcn) se copian a `web/src/`. Lo que esté en `supabase/migrations` pasa a `db/migraciones/` (revisa `npm run verificar`: DSQL no admite todo lo de Supabase).
 - **v0 / Next.js:** las páginas pasan como componentes React; cada server action o `route.ts` se vuelve una función en `api/funciones/<accion>/`.
+- **Consultas desde el navegador:** Lovable lee la base directo desde las pantallas (`supabase.from(...)`) y confía en RLS. Cada una se vuelve una ruta GET de la función; búscalas con `grep -rn 'supabase.from' src`.
 - **Supabase Auth y RLS:** no se copian. Escribe los roles en el README y cada política en palabras; Vadeo las vuelve reglas por función con pruebas.
 - **Edge Functions (Deno):** una por acción del negocio → una carpeta en `api/funciones/`.
 - **Claves:** bórralas del código y del historial; van como `secreto("NOMBRE")`.
 - Pídele a Claude Code con el skill `vadeo-nueva-app`: "porta este prototipo de <herramienta> al kit"; usa esta tabla y la del punto 6.
+
+## 8. [Traducción técnica] Lo que el port de un prototipo Lovable real mostró (R1-b, dic-2026)
+
+Cuadro: Piezas de Supabase/Lovable que el kit no acepta tal cual y su reemplazo
+
+| En el prototipo | En el kit | Cómo se revisa |
+|---|---|---|
+| `REFERENCES … ON DELETE CASCADE` | Sin FK: el hijo valida al padre en el código; el borrado va hijos→padre en una transacción | `npm run lint:sql` + fila en `RELACIONES.md` |
+| `jsonb`, arreglos (`text[]`) | Columna `text` con JSON; se parsea en la capa de datos | `lint:sql` (jsonb); arreglos: revisar a mano |
+| `DEFAULT gen_random_uuid()` | `id` con `crypto.randomUUID()` en la app | revisión |
+| Triggers (`handle_new_user`) | Código en la función (p. ej. crear el perfil al primer guardado) | `lint:sql` |
+| `REFERENCES auth.users` / `user_id uuid` | `user_id text` con el id de `auth(c)`; nunca llega del cuerpo de la petición | prueba de propiedad |
+| `INSERT` de datos de muestra junto a `CREATE TABLE` | Migración aparte (DDL y datos no van en el mismo bloque) | `lint:sql` |
+| `createServerFn` (TanStack Start) | Ruta POST en `api/funciones/<accion>/`; en la pantalla, un `fetch` con el mismo nombre (`useServerFn` queda como identidad) | `typecheck` |
+| SSR de TanStack Start (`__root` con `HeadContent`/`Scripts`, `server.ts`) | SPA: el router se monta en `web/src/main.tsx` | `npm run build` |
+| Claves en `process.env` (p. ej. del proveedor de LLM) | `secreto("NOMBRE")`; en local, modo simulado sin clave | `gitleaks` |
+| Login con Google de Lovable (`@lovable.dev/cloud-auth-js`) | Se quita: lo da la identidad central | revisión |
+
+#### Receta RLS → código (obligatoria si el prototipo usa RLS)
+1. **Una sola puerta.** Una clase de acceso a datos que recibe el id del usuario autenticado; toda tabla hija se toca solo después de `recursoPropio(id)`, que responde **404** (no 403) si no es del usuario.
+2. **El dueño lo pone el servidor.** `user_id` sale de `auth(c)`, nunca del cuerpo.
+3. **Una prueba por política** con dos usuarios (encabezado `x-usuario-demo` en local): el dueño lee/escribe; el otro recibe 404 en cada ruta y los datos no cambian.
+4. **Barrido de rutas:** una prueba que lista `app.routes` y falla si aparece una ruta con recurso que no está en la lista de la prueba anterior.
+5. **Mutación:** quitar el filtro de dueño a propósito debe hacer fallar pruebas; si no falla ninguna, las pruebas no sirven.
+6. Anotar cada política en `docs/permisos.md`: política · en palabras · dónde se exige · prueba.
+
+Fuente: port de CampusConnect (Lovable, TanStack Start + Supabase) a este kit, R1-b de la ruta única v3.
