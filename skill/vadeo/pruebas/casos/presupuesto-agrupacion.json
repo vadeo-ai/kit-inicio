@@ -1,0 +1,13 @@
+{
+  "app": "presupuesto (caso medido, D-328 J-1)",
+  "servicios": [
+    {"nombre": "Presupuesto institucional (escenarios)", "dominios": ["escenarios", "presupuesto"]},
+    {"nombre": "Presupuesto de personal (proyección de nómina)", "dominios": ["nomina"]},
+    {"nombre": "Parámetros de proyección (depreciación)", "dominios": ["depreciacion"]},
+    {"nombre": "Consolidado (con su plano de exportación al ERP dentro)", "logica": ["lib/presupuesto-agrupar.js: consolida", "lib/siesa-plano-anual.js: arma el plano (salida del consolidado)"]}
+  ],
+  "excluir": {"nivel1": "estructura de centros/permisos (plataforma: roles)", "nivel2": "estructura de centros/permisos (plataforma: roles)"},
+  "conectores": ["ERP (plano de exportación, salida)"],
+  "datos_sensibles": true,
+  "confianza": "medido"
+}

@@ -1,0 +1,21 @@
+{
+  "version_modelo": "2026-12-14",
+  "fuente": "Modelo de sizing vigente: D-325, D-326, D-328 (c, J-1), D-330, D-331, D-333, D-334, D-342, D-276, D-279/D-280. La escalera vieja D-257 está superada.",
+  "escalera": [
+    { "talla": "XS", "min": 1, "max": 1 },
+    { "talla": "S", "min": 2, "max": 3 },
+    { "talla": "M", "min": 4, "max": 6 },
+    { "talla": "L", "min": 7, "max": 10 },
+    { "talla": "XL", "min": 11, "max": null }
+  ],
+  "xxs": "app local en el computador de una persona: setup 0 (D-342)",
+  "sube_si_datos_sensibles": { "de": "XS", "a": "S", "regla": "D-279; dato personal simple no sube (D-280)" },
+  "operaciones_por_servicio": { "tope": 14, "paso": 12, "aviso_diseno": [13, 14], "regla": "1-14=1 · 15-26=2 · 27-38=3 · 1+ceil((n-14)/12) (D-331, D-334)" },
+  "no_cuentan": {
+    "plataforma": ["auth", "login", "logout", "mfa", "sesion", "identidad", "roles", "permisos", "ia", "uso", "health", "salud", "csp-informe", "retirado", "me"],
+    "basicos": ["usuarios", "respaldo", "respaldos", "respaldar", "restaurar", "auditoria", "notificaciones", "recuperacion", "bitacora", "reset", "configuracion"],
+    "salidas": "GET y rutas de solo lectura: listar, consultar, exportar, descargar, informes (D-331)",
+    "otros": ["conectores sin reglas propias (D-276)", "Microsoft 365/Graph y SSO", "Lambdas/cron/colas (forma de despliegue)"]
+  },
+  "nota": "Sin precios. La talla define solo el setup."
+}

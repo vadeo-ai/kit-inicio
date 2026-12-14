@@ -1,0 +1,4 @@
+{"servicios": [
+  {"nombre": "Emisión de certificados", "dominios": ["certificados"]},
+  {"nombre": "Verificación pública de certificados", "dominios": ["verificacion"], "permisos_propios": true}
+], "confianza": "estimado"}
