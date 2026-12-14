@@ -12,7 +12,7 @@ Hablá en lenguaje de negocio. Nunca muestres precios: la talla solo define el s
 | Comando | Qué hace | Estado |
 |---|---|---|
 | `tallar [carpeta]` | Mide la app: servicios de negocio, operaciones, talla | listo (alfa) |
-| `registrar` | Sube la ficha (estado *Cargada*) con su `talla.json` al catálogo | dev, ver `registrar.md` |
+| `registrar` | Sube la ficha (estado *Cargada*) con su `talla.json` al catálogo | alfa solo dev, ver `registrar.md` |
 | `ayuda` | Esta tabla | listo |
 
 ## tallar
