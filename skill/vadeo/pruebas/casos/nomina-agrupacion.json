@@ -1,0 +1,3 @@
+{"app": "proyección de presupuesto de nómina (ejemplo §5)", "servicios": [
+  {"nombre": "Proyección del presupuesto de nómina", "dominios": ["empleados", "conceptos", "novedades", "proyeccion"]}
+], "datos_sensibles": true, "confianza": "medido"}

@@ -1,0 +1,13 @@
+{
+  "app": "presupuesto de ejemplo (caso medido)",
+  "servicios": [
+    {"nombre": "Presupuesto institucional (escenarios)", "dominios": ["escenarios", "presupuesto"]},
+    {"nombre": "Presupuesto de personal (proyección de nómina)", "dominios": ["nomina"]},
+    {"nombre": "Parámetros de proyección (depreciación)", "dominios": ["depreciacion"]},
+    {"nombre": "Consolidado (con su plano de exportación al ERP dentro)", "logica": ["lógica de consolidación", "plano anual para el ERP (salida del consolidado)"]}
+  ],
+  "excluir": {"nivel1": "estructura de centros/permisos (plataforma: roles)", "nivel2": "estructura de centros/permisos (plataforma: roles)"},
+  "conectores": ["ERP (plano de exportación, salida)"],
+  "datos_sensibles": true,
+  "confianza": "medido"
+}

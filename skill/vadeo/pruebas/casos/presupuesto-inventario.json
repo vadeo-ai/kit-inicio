@@ -1,0 +1,624 @@
+{
+  "app": "presupuesto-ejemplo",
+  "version_modelo": "2026-12-14",
+  "totales": {
+    "cuenta": 30,
+    "plataforma": 17,
+    "basico": 19,
+    "salida": 15
+  },
+  "dominios_sugeridos": {
+    "depreciacion": [
+      "POST /api/depreciacion/activos",
+      "DELETE /api/depreciacion/activos/[id]",
+      "POST /api/depreciacion/activos/cargue",
+      "PATCH /api/depreciacion/categorias",
+      "POST /api/depreciacion/compras",
+      "PATCH /api/depreciacion/compras/[id]",
+      "PATCH /api/depreciacion/parametros"
+    ],
+    "escenarios": [
+      "POST /api/escenarios",
+      "POST /api/escenarios/cerrar",
+      "POST /api/escenarios/crear-desde-real",
+      "POST /api/escenarios/guardar-nomina",
+      "POST /api/escenarios/integridad",
+      "POST /api/escenarios/mis-centros",
+      "POST /api/escenarios/reabrir",
+      "POST /api/escenarios/restaurar-nomina"
+    ],
+    "nivel1": [
+      "DELETE /api/nivel1",
+      "POST /api/nivel1",
+      "DELETE /api/nivel1/[id]"
+    ],
+    "nivel2": [
+      "DELETE /api/nivel2",
+      "POST /api/nivel2",
+      "DELETE /api/nivel2/[id]"
+    ],
+    "nomina": [
+      "POST /api/nomina/conceptos",
+      "DELETE /api/nomina/conceptos/[id]",
+      "PATCH /api/nomina/conceptos/[id]",
+      "POST /api/nomina/conceptos/cargue",
+      "POST /api/nomina/empleados/[id]/conceptos",
+      "POST /api/nomina/empleados/[id]/novedades",
+      "POST /api/nomina/empleados/cargue",
+      "PATCH /api/nomina/parametros"
+    ],
+    "presupuesto": [
+      "POST /api/presupuesto"
+    ]
+  },
+  "server_actions": [],
+  "operaciones": [
+    {
+      "metodo": "GET",
+      "ruta": "/api/auditoria",
+      "clase": "basico",
+      "motivo": "básico de plataforma (auditoria, D-275)",
+      "dominio": "auditoria"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/auth/activar",
+      "clase": "plataforma",
+      "motivo": "plataforma (auth)",
+      "dominio": "auth"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/auth/activar",
+      "clase": "plataforma",
+      "motivo": "plataforma (auth)",
+      "dominio": "auth"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/auth/cambiar-password",
+      "clase": "plataforma",
+      "motivo": "plataforma (auth)",
+      "dominio": "auth"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/auth/login",
+      "clase": "plataforma",
+      "motivo": "plataforma (auth)",
+      "dominio": "auth"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/auth/logout",
+      "clase": "plataforma",
+      "motivo": "plataforma (auth)",
+      "dominio": "auth"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/auth/me",
+      "clase": "plataforma",
+      "motivo": "plataforma (auth)",
+      "dominio": "auth"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/auth/mfa",
+      "clase": "plataforma",
+      "motivo": "plataforma (auth)",
+      "dominio": "auth"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/auth/refrescar",
+      "clase": "plataforma",
+      "motivo": "plataforma (auth)",
+      "dominio": "auth"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/auth/restablecer",
+      "clase": "plataforma",
+      "motivo": "plataforma (auth)",
+      "dominio": "auth"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/auth/restablecer",
+      "clase": "plataforma",
+      "motivo": "plataforma (auth)",
+      "dominio": "auth"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/configuracion/edicion",
+      "clase": "basico",
+      "motivo": "básico de plataforma (configuracion, D-275)",
+      "dominio": "configuracion"
+    },
+    {
+      "metodo": "PATCH",
+      "ruta": "/api/configuracion/edicion",
+      "clase": "basico",
+      "motivo": "básico de plataforma (configuracion, D-275)",
+      "dominio": "configuracion"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/csp-informe",
+      "clase": "plataforma",
+      "motivo": "plataforma (csp-informe)",
+      "dominio": "csp-informe"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/depreciacion/activos",
+      "clase": "salida",
+      "motivo": "solo lectura (D-331)",
+      "dominio": "depreciacion"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/depreciacion/activos",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "depreciacion"
+    },
+    {
+      "metodo": "DELETE",
+      "ruta": "/api/depreciacion/activos/[id]",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "depreciacion"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/depreciacion/activos/cargue",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "depreciacion"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/depreciacion/categorias",
+      "clase": "salida",
+      "motivo": "solo lectura (D-331)",
+      "dominio": "depreciacion"
+    },
+    {
+      "metodo": "PATCH",
+      "ruta": "/api/depreciacion/categorias",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "depreciacion"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/depreciacion/compras",
+      "clase": "salida",
+      "motivo": "solo lectura (D-331)",
+      "dominio": "depreciacion"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/depreciacion/compras",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "depreciacion"
+    },
+    {
+      "metodo": "PATCH",
+      "ruta": "/api/depreciacion/compras/[id]",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "depreciacion"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/depreciacion/parametros",
+      "clase": "salida",
+      "motivo": "solo lectura (D-331)",
+      "dominio": "depreciacion"
+    },
+    {
+      "metodo": "PATCH",
+      "ruta": "/api/depreciacion/parametros",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "depreciacion"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/depreciacion/reset",
+      "clase": "basico",
+      "motivo": "básico de plataforma (reset, D-275)",
+      "dominio": "depreciacion"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/escenarios",
+      "clase": "salida",
+      "motivo": "solo lectura (D-331)",
+      "dominio": "escenarios"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/escenarios",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "escenarios"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/escenarios/cargar",
+      "clase": "salida",
+      "motivo": "solo lectura (D-331)",
+      "dominio": "escenarios"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/escenarios/cerrar",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "escenarios"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/escenarios/crear-desde-real",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "escenarios"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/escenarios/guardar-nomina",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "escenarios"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/escenarios/integridad",
+      "clase": "salida",
+      "motivo": "solo lectura (D-331)",
+      "dominio": "escenarios"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/escenarios/integridad",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "escenarios"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/escenarios/mi-vista",
+      "clase": "salida",
+      "motivo": "solo lectura (D-331)",
+      "dominio": "escenarios"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/escenarios/mis-centros",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "escenarios"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/escenarios/reabrir",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "escenarios"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/escenarios/respaldar",
+      "clase": "basico",
+      "motivo": "básico de plataforma (respaldar, D-275)",
+      "dominio": "escenarios"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/escenarios/restaurar-nomina",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "escenarios"
+    },
+    {
+      "metodo": "DELETE",
+      "ruta": "/api/nivel1",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "nivel1"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/nivel1",
+      "clase": "salida",
+      "motivo": "solo lectura (D-331)",
+      "dominio": "nivel1"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/nivel1",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "nivel1"
+    },
+    {
+      "metodo": "DELETE",
+      "ruta": "/api/nivel1/[id]",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "nivel1"
+    },
+    {
+      "metodo": "DELETE",
+      "ruta": "/api/nivel2",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "nivel2"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/nivel2",
+      "clase": "salida",
+      "motivo": "solo lectura (D-331)",
+      "dominio": "nivel2"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/nivel2",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "nivel2"
+    },
+    {
+      "metodo": "DELETE",
+      "ruta": "/api/nivel2/[id]",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "nivel2"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/nomina/conceptos",
+      "clase": "salida",
+      "motivo": "solo lectura (D-331)",
+      "dominio": "nomina"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/nomina/conceptos",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "nomina"
+    },
+    {
+      "metodo": "DELETE",
+      "ruta": "/api/nomina/conceptos/[id]",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "nomina"
+    },
+    {
+      "metodo": "PATCH",
+      "ruta": "/api/nomina/conceptos/[id]",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "nomina"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/nomina/conceptos/cargue",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "nomina"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/nomina/contexto",
+      "clase": "salida",
+      "motivo": "solo lectura (D-331)",
+      "dominio": "nomina"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/nomina/empleados",
+      "clase": "salida",
+      "motivo": "solo lectura (D-331)",
+      "dominio": "nomina"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/nomina/empleados/[id]/conceptos",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "nomina"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/nomina/empleados/[id]/novedades",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "nomina"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/nomina/empleados/cargue",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "nomina"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/nomina/parametros",
+      "clase": "salida",
+      "motivo": "solo lectura (D-331)",
+      "dominio": "nomina"
+    },
+    {
+      "metodo": "PATCH",
+      "ruta": "/api/nomina/parametros",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "nomina"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/nomina/reset",
+      "clase": "basico",
+      "motivo": "básico de plataforma (reset, D-275)",
+      "dominio": "nomina"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/nomina/respaldo",
+      "clase": "basico",
+      "motivo": "básico de plataforma (respaldo, D-275)",
+      "dominio": "nomina"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/nomina/respaldo",
+      "clase": "basico",
+      "motivo": "básico de plataforma (respaldo, D-275)",
+      "dominio": "nomina"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/presupuesto",
+      "clase": "salida",
+      "motivo": "solo lectura (D-331)",
+      "dominio": "presupuesto"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/presupuesto",
+      "clase": "cuenta",
+      "motivo": "",
+      "dominio": "presupuesto"
+    },
+    {
+      "metodo": "DELETE",
+      "ruta": "/api/retirado/[dominio]",
+      "clase": "plataforma",
+      "motivo": "plataforma (retirado)",
+      "dominio": "retirado"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/retirado/[dominio]",
+      "clase": "plataforma",
+      "motivo": "plataforma (retirado)",
+      "dominio": "retirado"
+    },
+    {
+      "metodo": "PATCH",
+      "ruta": "/api/retirado/[dominio]",
+      "clase": "plataforma",
+      "motivo": "plataforma (retirado)",
+      "dominio": "retirado"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/retirado/[dominio]",
+      "clase": "plataforma",
+      "motivo": "plataforma (retirado)",
+      "dominio": "retirado"
+    },
+    {
+      "metodo": "PUT",
+      "ruta": "/api/retirado/[dominio]",
+      "clase": "plataforma",
+      "motivo": "plataforma (retirado)",
+      "dominio": "retirado"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/uso",
+      "clase": "plataforma",
+      "motivo": "plataforma (uso)",
+      "dominio": "uso"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/usuarios",
+      "clase": "basico",
+      "motivo": "básico de plataforma (usuarios, D-275)",
+      "dominio": "usuarios"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/usuarios",
+      "clase": "basico",
+      "motivo": "básico de plataforma (usuarios, D-275)",
+      "dominio": "usuarios"
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/usuarios/[id]",
+      "clase": "basico",
+      "motivo": "básico de plataforma (usuarios, D-275)",
+      "dominio": "usuarios"
+    },
+    {
+      "metodo": "PATCH",
+      "ruta": "/api/usuarios/[id]",
+      "clase": "basico",
+      "motivo": "básico de plataforma (usuarios, D-275)",
+      "dominio": "usuarios"
+    },
+    {
+      "metodo": "PATCH",
+      "ruta": "/api/usuarios/[id]/estado",
+      "clase": "basico",
+      "motivo": "básico de plataforma (usuarios, D-275)",
+      "dominio": "usuarios"
+    },
+    {
+      "metodo": "PUT",
+      "ruta": "/api/usuarios/[id]/nivel1",
+      "clase": "basico",
+      "motivo": "básico de plataforma (usuarios, D-275)",
+      "dominio": "usuarios"
+    },
+    {
+      "metodo": "PUT",
+      "ruta": "/api/usuarios/[id]/nivel2",
+      "clase": "basico",
+      "motivo": "básico de plataforma (usuarios, D-275)",
+      "dominio": "usuarios"
+    },
+    {
+      "metodo": "PUT",
+      "ruta": "/api/usuarios/[id]/presupuesto",
+      "clase": "basico",
+      "motivo": "básico de plataforma (usuarios, D-275)",
+      "dominio": "usuarios"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/usuarios/[id]/reenviar-invitacion",
+      "clase": "basico",
+      "motivo": "básico de plataforma (usuarios, D-275)",
+      "dominio": "usuarios"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/usuarios/[id]/restablecer-password",
+      "clase": "basico",
+      "motivo": "básico de plataforma (usuarios, D-275)",
+      "dominio": "usuarios"
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/usuarios/precarga",
+      "clase": "basico",
+      "motivo": "básico de plataforma (usuarios, D-275)",
+      "dominio": "usuarios"
+    }
+  ]
+}
