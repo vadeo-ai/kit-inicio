@@ -1,5 +1,5 @@
 {
-  "app": "mi-app",
+  "app": "presupuesto-ejemplo",
   "version_modelo": "2026-12-14",
   "totales": {
     "cuenta": 30,
@@ -56,7 +56,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/auditoria",
-      "archivo": "app/api/auditoria/route.js",
       "clase": "basico",
       "motivo": "básico de plataforma (auditoria, D-275)",
       "dominio": "auditoria"
@@ -64,7 +63,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/auth/activar",
-      "archivo": "app/api/auth/activar/route.js",
       "clase": "plataforma",
       "motivo": "plataforma (auth)",
       "dominio": "auth"
@@ -72,7 +70,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/auth/activar",
-      "archivo": "app/api/auth/activar/route.js",
       "clase": "plataforma",
       "motivo": "plataforma (auth)",
       "dominio": "auth"
@@ -80,7 +77,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/auth/cambiar-password",
-      "archivo": "app/api/auth/cambiar-password/route.js",
       "clase": "plataforma",
       "motivo": "plataforma (auth)",
       "dominio": "auth"
@@ -88,7 +84,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/auth/login",
-      "archivo": "app/api/auth/login/route.js",
       "clase": "plataforma",
       "motivo": "plataforma (auth)",
       "dominio": "auth"
@@ -96,7 +91,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/auth/logout",
-      "archivo": "app/api/auth/logout/route.js",
       "clase": "plataforma",
       "motivo": "plataforma (auth)",
       "dominio": "auth"
@@ -104,7 +98,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/auth/me",
-      "archivo": "app/api/auth/me/route.js",
       "clase": "plataforma",
       "motivo": "plataforma (auth)",
       "dominio": "auth"
@@ -112,7 +105,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/auth/mfa",
-      "archivo": "app/api/auth/mfa/route.js",
       "clase": "plataforma",
       "motivo": "plataforma (auth)",
       "dominio": "auth"
@@ -120,7 +112,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/auth/refrescar",
-      "archivo": "app/api/auth/refrescar/route.js",
       "clase": "plataforma",
       "motivo": "plataforma (auth)",
       "dominio": "auth"
@@ -128,7 +119,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/auth/restablecer",
-      "archivo": "app/api/auth/restablecer/route.js",
       "clase": "plataforma",
       "motivo": "plataforma (auth)",
       "dominio": "auth"
@@ -136,7 +126,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/auth/restablecer",
-      "archivo": "app/api/auth/restablecer/route.js",
       "clase": "plataforma",
       "motivo": "plataforma (auth)",
       "dominio": "auth"
@@ -144,7 +133,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/configuracion/edicion",
-      "archivo": "app/api/configuracion/edicion/route.js",
       "clase": "basico",
       "motivo": "básico de plataforma (configuracion, D-275)",
       "dominio": "configuracion"
@@ -152,7 +140,6 @@
     {
       "metodo": "PATCH",
       "ruta": "/api/configuracion/edicion",
-      "archivo": "app/api/configuracion/edicion/route.js",
       "clase": "basico",
       "motivo": "básico de plataforma (configuracion, D-275)",
       "dominio": "configuracion"
@@ -160,7 +147,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/csp-informe",
-      "archivo": "app/api/csp-informe/route.js",
       "clase": "plataforma",
       "motivo": "plataforma (csp-informe)",
       "dominio": "csp-informe"
@@ -168,7 +154,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/depreciacion/activos",
-      "archivo": "app/api/depreciacion/activos/route.js",
       "clase": "salida",
       "motivo": "solo lectura (D-331)",
       "dominio": "depreciacion"
@@ -176,7 +161,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/depreciacion/activos",
-      "archivo": "app/api/depreciacion/activos/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "depreciacion"
@@ -184,7 +168,6 @@
     {
       "metodo": "DELETE",
       "ruta": "/api/depreciacion/activos/[id]",
-      "archivo": "app/api/depreciacion/activos/[id]/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "depreciacion"
@@ -192,7 +175,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/depreciacion/activos/cargue",
-      "archivo": "app/api/depreciacion/activos/cargue/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "depreciacion"
@@ -200,7 +182,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/depreciacion/categorias",
-      "archivo": "app/api/depreciacion/categorias/route.js",
       "clase": "salida",
       "motivo": "solo lectura (D-331)",
       "dominio": "depreciacion"
@@ -208,7 +189,6 @@
     {
       "metodo": "PATCH",
       "ruta": "/api/depreciacion/categorias",
-      "archivo": "app/api/depreciacion/categorias/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "depreciacion"
@@ -216,7 +196,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/depreciacion/compras",
-      "archivo": "app/api/depreciacion/compras/route.js",
       "clase": "salida",
       "motivo": "solo lectura (D-331)",
       "dominio": "depreciacion"
@@ -224,7 +203,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/depreciacion/compras",
-      "archivo": "app/api/depreciacion/compras/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "depreciacion"
@@ -232,7 +210,6 @@
     {
       "metodo": "PATCH",
       "ruta": "/api/depreciacion/compras/[id]",
-      "archivo": "app/api/depreciacion/compras/[id]/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "depreciacion"
@@ -240,7 +217,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/depreciacion/parametros",
-      "archivo": "app/api/depreciacion/parametros/route.js",
       "clase": "salida",
       "motivo": "solo lectura (D-331)",
       "dominio": "depreciacion"
@@ -248,7 +224,6 @@
     {
       "metodo": "PATCH",
       "ruta": "/api/depreciacion/parametros",
-      "archivo": "app/api/depreciacion/parametros/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "depreciacion"
@@ -256,7 +231,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/depreciacion/reset",
-      "archivo": "app/api/depreciacion/reset/route.js",
       "clase": "basico",
       "motivo": "básico de plataforma (reset, D-275)",
       "dominio": "depreciacion"
@@ -264,7 +238,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/escenarios",
-      "archivo": "app/api/escenarios/route.js",
       "clase": "salida",
       "motivo": "solo lectura (D-331)",
       "dominio": "escenarios"
@@ -272,7 +245,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/escenarios",
-      "archivo": "app/api/escenarios/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "escenarios"
@@ -280,7 +252,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/escenarios/cargar",
-      "archivo": "app/api/escenarios/cargar/route.js",
       "clase": "salida",
       "motivo": "solo lectura (D-331)",
       "dominio": "escenarios"
@@ -288,7 +259,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/escenarios/cerrar",
-      "archivo": "app/api/escenarios/cerrar/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "escenarios"
@@ -296,7 +266,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/escenarios/crear-desde-real",
-      "archivo": "app/api/escenarios/crear-desde-real/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "escenarios"
@@ -304,7 +273,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/escenarios/guardar-nomina",
-      "archivo": "app/api/escenarios/guardar-nomina/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "escenarios"
@@ -312,7 +280,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/escenarios/integridad",
-      "archivo": "app/api/escenarios/integridad/route.js",
       "clase": "salida",
       "motivo": "solo lectura (D-331)",
       "dominio": "escenarios"
@@ -320,7 +287,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/escenarios/integridad",
-      "archivo": "app/api/escenarios/integridad/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "escenarios"
@@ -328,7 +294,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/escenarios/mi-vista",
-      "archivo": "app/api/escenarios/mi-vista/route.js",
       "clase": "salida",
       "motivo": "solo lectura (D-331)",
       "dominio": "escenarios"
@@ -336,7 +301,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/escenarios/mis-centros",
-      "archivo": "app/api/escenarios/mis-centros/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "escenarios"
@@ -344,7 +308,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/escenarios/reabrir",
-      "archivo": "app/api/escenarios/reabrir/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "escenarios"
@@ -352,7 +315,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/escenarios/respaldar",
-      "archivo": "app/api/escenarios/respaldar/route.js",
       "clase": "basico",
       "motivo": "básico de plataforma (respaldar, D-275)",
       "dominio": "escenarios"
@@ -360,7 +322,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/escenarios/restaurar-nomina",
-      "archivo": "app/api/escenarios/restaurar-nomina/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "escenarios"
@@ -368,7 +329,6 @@
     {
       "metodo": "DELETE",
       "ruta": "/api/nivel1",
-      "archivo": "app/api/nivel1/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "nivel1"
@@ -376,7 +336,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/nivel1",
-      "archivo": "app/api/nivel1/route.js",
       "clase": "salida",
       "motivo": "solo lectura (D-331)",
       "dominio": "nivel1"
@@ -384,7 +343,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/nivel1",
-      "archivo": "app/api/nivel1/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "nivel1"
@@ -392,7 +350,6 @@
     {
       "metodo": "DELETE",
       "ruta": "/api/nivel1/[id]",
-      "archivo": "app/api/nivel1/[id]/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "nivel1"
@@ -400,7 +357,6 @@
     {
       "metodo": "DELETE",
       "ruta": "/api/nivel2",
-      "archivo": "app/api/nivel2/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "nivel2"
@@ -408,7 +364,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/nivel2",
-      "archivo": "app/api/nivel2/route.js",
       "clase": "salida",
       "motivo": "solo lectura (D-331)",
       "dominio": "nivel2"
@@ -416,7 +371,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/nivel2",
-      "archivo": "app/api/nivel2/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "nivel2"
@@ -424,7 +378,6 @@
     {
       "metodo": "DELETE",
       "ruta": "/api/nivel2/[id]",
-      "archivo": "app/api/nivel2/[id]/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "nivel2"
@@ -432,7 +385,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/nomina/conceptos",
-      "archivo": "app/api/nomina/conceptos/route.js",
       "clase": "salida",
       "motivo": "solo lectura (D-331)",
       "dominio": "nomina"
@@ -440,7 +392,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/nomina/conceptos",
-      "archivo": "app/api/nomina/conceptos/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "nomina"
@@ -448,7 +399,6 @@
     {
       "metodo": "DELETE",
       "ruta": "/api/nomina/conceptos/[id]",
-      "archivo": "app/api/nomina/conceptos/[id]/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "nomina"
@@ -456,7 +406,6 @@
     {
       "metodo": "PATCH",
       "ruta": "/api/nomina/conceptos/[id]",
-      "archivo": "app/api/nomina/conceptos/[id]/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "nomina"
@@ -464,7 +413,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/nomina/conceptos/cargue",
-      "archivo": "app/api/nomina/conceptos/cargue/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "nomina"
@@ -472,7 +420,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/nomina/contexto",
-      "archivo": "app/api/nomina/contexto/route.js",
       "clase": "salida",
       "motivo": "solo lectura (D-331)",
       "dominio": "nomina"
@@ -480,7 +427,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/nomina/empleados",
-      "archivo": "app/api/nomina/empleados/route.js",
       "clase": "salida",
       "motivo": "solo lectura (D-331)",
       "dominio": "nomina"
@@ -488,7 +434,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/nomina/empleados/[id]/conceptos",
-      "archivo": "app/api/nomina/empleados/[id]/conceptos/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "nomina"
@@ -496,7 +441,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/nomina/empleados/[id]/novedades",
-      "archivo": "app/api/nomina/empleados/[id]/novedades/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "nomina"
@@ -504,7 +448,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/nomina/empleados/cargue",
-      "archivo": "app/api/nomina/empleados/cargue/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "nomina"
@@ -512,7 +455,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/nomina/parametros",
-      "archivo": "app/api/nomina/parametros/route.js",
       "clase": "salida",
       "motivo": "solo lectura (D-331)",
       "dominio": "nomina"
@@ -520,7 +462,6 @@
     {
       "metodo": "PATCH",
       "ruta": "/api/nomina/parametros",
-      "archivo": "app/api/nomina/parametros/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "nomina"
@@ -528,7 +469,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/nomina/reset",
-      "archivo": "app/api/nomina/reset/route.js",
       "clase": "basico",
       "motivo": "básico de plataforma (reset, D-275)",
       "dominio": "nomina"
@@ -536,7 +476,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/nomina/respaldo",
-      "archivo": "app/api/nomina/respaldo/route.js",
       "clase": "basico",
       "motivo": "básico de plataforma (respaldo, D-275)",
       "dominio": "nomina"
@@ -544,7 +483,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/nomina/respaldo",
-      "archivo": "app/api/nomina/respaldo/route.js",
       "clase": "basico",
       "motivo": "básico de plataforma (respaldo, D-275)",
       "dominio": "nomina"
@@ -552,7 +490,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/presupuesto",
-      "archivo": "app/api/presupuesto/route.js",
       "clase": "salida",
       "motivo": "solo lectura (D-331)",
       "dominio": "presupuesto"
@@ -560,7 +497,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/presupuesto",
-      "archivo": "app/api/presupuesto/route.js",
       "clase": "cuenta",
       "motivo": "",
       "dominio": "presupuesto"
@@ -568,7 +504,6 @@
     {
       "metodo": "DELETE",
       "ruta": "/api/retirado/[dominio]",
-      "archivo": "app/api/retirado/[dominio]/route.js",
       "clase": "plataforma",
       "motivo": "plataforma (retirado)",
       "dominio": "retirado"
@@ -576,7 +511,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/retirado/[dominio]",
-      "archivo": "app/api/retirado/[dominio]/route.js",
       "clase": "plataforma",
       "motivo": "plataforma (retirado)",
       "dominio": "retirado"
@@ -584,7 +518,6 @@
     {
       "metodo": "PATCH",
       "ruta": "/api/retirado/[dominio]",
-      "archivo": "app/api/retirado/[dominio]/route.js",
       "clase": "plataforma",
       "motivo": "plataforma (retirado)",
       "dominio": "retirado"
@@ -592,7 +525,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/retirado/[dominio]",
-      "archivo": "app/api/retirado/[dominio]/route.js",
       "clase": "plataforma",
       "motivo": "plataforma (retirado)",
       "dominio": "retirado"
@@ -600,7 +532,6 @@
     {
       "metodo": "PUT",
       "ruta": "/api/retirado/[dominio]",
-      "archivo": "app/api/retirado/[dominio]/route.js",
       "clase": "plataforma",
       "motivo": "plataforma (retirado)",
       "dominio": "retirado"
@@ -608,7 +539,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/uso",
-      "archivo": "app/api/uso/route.js",
       "clase": "plataforma",
       "motivo": "plataforma (uso)",
       "dominio": "uso"
@@ -616,7 +546,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/usuarios",
-      "archivo": "app/api/usuarios/route.js",
       "clase": "basico",
       "motivo": "básico de plataforma (usuarios, D-275)",
       "dominio": "usuarios"
@@ -624,7 +553,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/usuarios",
-      "archivo": "app/api/usuarios/route.js",
       "clase": "basico",
       "motivo": "básico de plataforma (usuarios, D-275)",
       "dominio": "usuarios"
@@ -632,7 +560,6 @@
     {
       "metodo": "GET",
       "ruta": "/api/usuarios/[id]",
-      "archivo": "app/api/usuarios/[id]/route.js",
       "clase": "basico",
       "motivo": "básico de plataforma (usuarios, D-275)",
       "dominio": "usuarios"
@@ -640,7 +567,6 @@
     {
       "metodo": "PATCH",
       "ruta": "/api/usuarios/[id]",
-      "archivo": "app/api/usuarios/[id]/route.js",
       "clase": "basico",
       "motivo": "básico de plataforma (usuarios, D-275)",
       "dominio": "usuarios"
@@ -648,7 +574,6 @@
     {
       "metodo": "PATCH",
       "ruta": "/api/usuarios/[id]/estado",
-      "archivo": "app/api/usuarios/[id]/estado/route.js",
       "clase": "basico",
       "motivo": "básico de plataforma (usuarios, D-275)",
       "dominio": "usuarios"
@@ -656,7 +581,6 @@
     {
       "metodo": "PUT",
       "ruta": "/api/usuarios/[id]/nivel1",
-      "archivo": "app/api/usuarios/[id]/nivel1/route.js",
       "clase": "basico",
       "motivo": "básico de plataforma (usuarios, D-275)",
       "dominio": "usuarios"
@@ -664,7 +588,6 @@
     {
       "metodo": "PUT",
       "ruta": "/api/usuarios/[id]/nivel2",
-      "archivo": "app/api/usuarios/[id]/nivel2/route.js",
       "clase": "basico",
       "motivo": "básico de plataforma (usuarios, D-275)",
       "dominio": "usuarios"
@@ -672,7 +595,6 @@
     {
       "metodo": "PUT",
       "ruta": "/api/usuarios/[id]/presupuesto",
-      "archivo": "app/api/usuarios/[id]/presupuesto/route.js",
       "clase": "basico",
       "motivo": "básico de plataforma (usuarios, D-275)",
       "dominio": "usuarios"
@@ -680,7 +602,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/usuarios/[id]/reenviar-invitacion",
-      "archivo": "app/api/usuarios/[id]/reenviar-invitacion/route.js",
       "clase": "basico",
       "motivo": "básico de plataforma (usuarios, D-275)",
       "dominio": "usuarios"
@@ -688,7 +609,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/usuarios/[id]/restablecer-password",
-      "archivo": "app/api/usuarios/[id]/restablecer-password/route.js",
       "clase": "basico",
       "motivo": "básico de plataforma (usuarios, D-275)",
       "dominio": "usuarios"
@@ -696,7 +616,6 @@
     {
       "metodo": "POST",
       "ruta": "/api/usuarios/precarga",
-      "archivo": "app/api/usuarios/precarga/route.js",
       "clase": "basico",
       "motivo": "básico de plataforma (usuarios, D-275)",
       "dominio": "usuarios"
