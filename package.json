@@ -24,7 +24,7 @@
     "@electric-sql/pglite": "^0.5.11",
     "@hono/node-server": "^2.1.6",
     "drizzle-orm": "^0.45.4",
-    "hono": "^4.13.16",
+    "hono": "^4.13.28",
     "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
